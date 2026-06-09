@@ -1,0 +1,30 @@
+{
+  "name": "vnc-hub",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n vite,proxy -c cyan,magenta \"vite --host 0.0.0.0\" \"tsx server/vnc-proxy.ts\"",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "dev:ui": "vite --host 0.0.0.0",
+    "server": "tsx server/vnc-proxy.ts"
+  },
+  "dependencies": {
+    "@novnc/novnc": "^1.7.0",
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/react": "^19.2.16",
+    "@types/react-dom": "^19.2.3",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.2.1",
+    "tsx": "latest"
+  }
+}
