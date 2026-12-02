@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently -k -n vite,proxy -c cyan,magenta \"vite --host 0.0.0.0\" \"tsx server/vnc-proxy.ts\"",
     "build": "tsc -b && vite build",
+    "build:server": "esbuild server/vnc-proxy.ts --bundle --platform=node --format=esm --target=node22 --external:bufferutil --external:utf-8-validate --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist-server/vnc-proxy.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "dev:ui": "vite --host 0.0.0.0",
     "server": "tsx server/vnc-proxy.ts"
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19.2.3",
     "@types/ws": "^8.18.1",
     "concurrently": "^9.2.1",
+    "esbuild": "^0.28.2",
     "tsx": "latest"
   }
 }
