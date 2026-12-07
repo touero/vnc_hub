@@ -1,7 +1,10 @@
 # syntax=docker/dockerfile:1
 
 # ---- Build stage: install dependencies, build the frontend, bundle the server ----
-FROM node:22-alpine AS build
+# Build always runs on the runner's native architecture (no QEMU): the output
+# (dist/, dist-server/) is arch-independent JS, so cross-arch images just copy it.
+# Also avoids missing esbuild/rollup native binaries on non-x64 platforms.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 
 # Optional: npm proxy for build hosts whose network blocks direct registry access,
